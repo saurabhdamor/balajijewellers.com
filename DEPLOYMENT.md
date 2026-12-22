@@ -1,0 +1,12 @@
+# Release procedure
+
+**Staging only.** No host or domain change is authorised by this document.
+
+1. Use one business-controlled HTTPS host capable of running the ESM Fetch handler in dist/server/index.js, with compression, custom headers, backups and logs. A compatible Worker with a CDN fits the mostly static design. Static-only file hosting needs equivalent routing, metadata and headers. A database, separate API and file bucket are unnecessary.
+2. Confirm commercial use, bundle and memory limits, costs, support, processing locations and log retention. The worker contains roughly 9.72 MB before compression. If the selected host cannot accept it, move bundled media to its static asset service and retest the original paths and headers.
+3. Use a clean checkout and Node.js 22.23 or compatible. Run npm test, npm run build and npm run validate. For staging leave PUBLIC_ORIGIN unset. Protect staging with host access controls. Noindex is not access control. Test on a standalone URL because external framing is denied.
+4. Only after written approval, set PUBLIC_ORIGIN to the confirmed bare HTTPS origin without a trailing slash. It is public configuration. Rebuild, rerun tests and validate. Deploy the ESM entry via the chosen provider’s supported workflow. Keep credentials in its protected settings. Do not deploy repository files, tests or audit documents to the public root.
+5. Export current DNS, existing site, certificate and email records. Confirm registrar ownership, canonical host, provider target and redirect mapping from old links. Prepare apex and www records according to the approved provider. Preserve MX, SPF, DKIM, DMARC, verification and unrelated records. Arrange a rollback window and lower TTL in advance where justified.
+6. Verify the certificate chain, renewal, HTTPS redirects, no mixed content, HSTS readiness and access to external embeds before switching traffic. The production configuration sends six months of HSTS. Ensure the rollback host also supports HTTPS. Keep the old site available through propagation.
+7. After launch check home, catalogue, product zoom, legal copy, canonical links, link previews, /robots.txt, /sitemap.xml, 404 status, contact destinations, headers and mobile loading. Submit the verified sitemap to the owner’s search console. Monitor errors, blocked resources and certificate expiry.
+8. Roll back to the previous verified artefact or DNS target if pages, certificates, disclosures or integrations break. Purge affected caches and retest web and email. No database migration is involved.

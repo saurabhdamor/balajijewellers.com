@@ -1,0 +1,11 @@
+{
+  "name": "masterpiece-vault",
+  "type": "module",
+  "private": true,
+  "scripts": {
+    "start": "node scripts/local.mjs",
+    "build": "node scripts/build.mjs",
+    "test": "node --test scripts/test.mjs",
+    "validate": "node scripts/validate-artifact.mjs"
+  }
+}

@@ -1,0 +1,5 @@
+dist/
+.env
+.data/
+node_modules/
+site.tar.gz
